@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text"
+  name="Vancouver (parentheses, et al. / ve ark.) custom style by Münire"
+  default-locale="en-US">
+  <info>
+    <title>Vancouver (Parentheses, et al. / ve ark.) - Custom Style for Atatürk University</title>
+    <id>http://www.zotero.org/styles/vancouver-parentheses-veark-et-al</id>
+    <link href="http://www.zotero.org/styles/vancouver" rel="self"/>
+    <author>
+      <name>Münire & ChatGPT</name>
+      <email>example@atauni.edu.tr</email>
+    </author>
+    <category citation-format="numeric"/>
+    <updated>2025-10-06T00:00:00+03:00</updated>
+    <summary>Customized Vancouver style for Turkish theses with parentheses and et al. / ve ark.</summary>
+  </info>
+
+  <!-- In-text citation style -->
+  <citation collapse="citation-number">
+    <layout prefix="(" suffix=")" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- Bibliography -->
+  <bibliography et-al-min="4" et-al-use-first="3" entry-spacing="0" line-spacing="1" delimiter-precedes-last="never" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="author" suffix=". "/>
+      <choose>
+        <if variable="language" match="any" value="tr, tr-TR">
+          <text term="et-al" form="short" text-case="lowercase">ve ark</text>
+        </if>
+        <else>
+          <text term="et-al" form="short" text-case="lowercase">et al</text>
+        </else>
+      </choose>
+      <text variable="title" suffix=". "/>
+      <group delimiter=" ">
+        <text variable="container-title" font-style="italic"/>
+        <text variable="year"/>
+        <text variable="volume" prefix=";"/>
+        <text variable="issue" prefix="(" suffix=")"/>
+        <text variable="page" prefix=":"/>
+      </group>
+      <choose>
+        <if variable="URL">
+          <text prefix=". Available from: " variable="URL"/>
+        </if>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
